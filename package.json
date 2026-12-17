@@ -1,0 +1,11 @@
+{
+  "name": "erkam-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/local.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "portable": "node scripts/portable.mjs"
+  }
+}
