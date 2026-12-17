@@ -47,7 +47,7 @@ translate(initialLanguage());
 switchers.forEach(button => button.addEventListener('click', () => {
   translate(button.lang);
   try { localStorage.setItem('portfolio-language',button.lang); } catch {}
-  schedule();
+  layout();
 }));
 
 function menuState(open) {
@@ -117,79 +117,230 @@ all('[data-travel]').forEach(link => link.addEventListener('click',event => {
   timer = setTimeout(arrive,700);
 }));
 
-// Sticky projects move at different rates within the normal page scroll.
-// Non-sticky, zero-height targets keep backward jumps and deep links reliable.
-const sizeObserver = new ResizeObserver(entries => {
-  for (const {target} of entries) {
-    target.style.setProperty('--pin', Math.min(0, innerHeight - target.offsetHeight) + 'px');
+// The headline is still a single accessible name and remains readable without JS.
+let glyph = 0;
+all('.name-row').forEach(row => {
+  const word = row.firstChild;
+  const letters = [...word.textContent].map(char => {
+    const span = document.createElement('span');
+    span.className = 'glyph';
+    span.style.setProperty('--delay',(70 + glyph++ * 37) + 'ms');
+    span.textContent = char === ' ' ? '\u00a0' : char;
+    return span;
+  });
+  word.replaceWith(...letters);
+});
+
+const clamp = n => Math.min(1, Math.max(0,n));
+const offset = (el,key,n) => el.style.setProperty(key,n.toFixed(2)+'px');
+const route = one('#route');
+const routeLength = route.getTotalLength();
+const jet = one('#jet');
+const trail = one('#trail');
+const tail = 480;
+let flightFrame;
+trail.style.strokeDasharray = tail+' '+(routeLength + 20);
+function drawFlight(progress) {
+  const distance = progress * routeLength;
+  const pos = route.getPointAtLength(distance);
+  const prev = route.getPointAtLength(Math.max(0,distance-9));
+  const angle = Math.atan2(pos.y-prev.y,pos.x-prev.x)*180/Math.PI+37;
+  jet.setAttribute('transform','translate('+pos.x+' '+pos.y+') rotate('+angle+')');
+  trail.style.strokeDashoffset = tail-distance;
+}
+function fly() {
+  cancelAnimationFrame(flightFrame);
+  if (reduced.matches || scrollY > innerHeight) return drawFlight(1);
+  const start = performance.now();
+  function move(now) {
+    const t = clamp((now-start)/1660);
+    drawFlight(1-(1-t)**1.6);
+    if (t<1) flightFrame = requestAnimationFrame(move);
+  }
+  move(start);
+}
+fly();
+
+const portraitSwitch = one('.portrait-switch');
+portraitSwitch.addEventListener('click',() => {
+  const active = portrait.classList.toggle('colour');
+  portraitSwitch.setAttribute('aria-pressed',active);
+  fly();
+  if (reduced.matches) return;
+  // Scatter small paper scraps outward from the portrait, with gravity.
+  for (let i=0; i<24; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'scrap';
+    const angle = i/24 * 2*Math.PI;
+    const radius = portrait.clientWidth*(.5+Math.random()*.27);
+    const x = Math.cos(angle)*radius, y = Math.sin(angle)*radius;
+    one('.artwork').append(piece);
+    const motion = piece.animate([
+      {transform:'translate('+x*.31+'px,'+y*.31+'px) scale(0)'},
+      {transform:'translate('+x*.94+'px,'+(y*.94-40)+'px) rotate(150deg)',opacity:1,offset:.59},
+      {transform:'translate('+x+'px,'+(y+60)+'px) rotate(370deg)',opacity:0}
+    ],{duration:660+Math.random()*400,easing:'cubic-bezier(.17,.7,.3,1)'});
+    motion.onfinish = () => piece.remove();
   }
 });
-projects.forEach(el=>sizeObserver.observe(el));
-const navLinks = all('nav a');
-const clamp = n => Math.min(1,Math.max(0,n));
-const offset = (el,key,n) => el.style.setProperty(key,n.toFixed(1)+'px');
-let frame = 0, currentProject = -1, currentSection = '';
+
+const markers = projects.map(el=>el.previousElementSibling);
+const links = all('nav a');
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+const palette = projects.map(el=>getComputedStyle(el).getPropertyValue('--panel').trim());
+const isCompact = matchMedia('(max-height:650px)');
+let step = 0, frame = 0, lastSection = '', active = -1, deck = false;
+let width = innerWidth, height = innerHeight;
+
+// The stage stays in normal page scroll. Its five destinations remain native
+// anchors, independent of which screenshot is currently on top.
+function layout() {
+  const oldIndex = active;
+  const restore = oldIndex >= 0 && lastSection === '#projeler';
+  work.classList.remove('deck');
+  projects.forEach((project,i) => {
+    project.before(markers[i]);
+    project.classList.remove('leaving','current');
+    project.style.removeProperty('--depth');
+    project.style.removeProperty('--phase');
+  });
+  const available = innerHeight;
+  const heights = projects.map(p=>p.offsetHeight);
+  deck = !reduced.matches && !isCompact.matches && Math.max(...heights) <= available+1;
+  if (deck) {
+    step = Math.round(heights[0]*.8);
+    work.style.setProperty('--run',(projects.length-1)*step+'px');
+    markers.forEach((marker,i)=>{
+      work.append(marker);
+      marker.style.top = (i*step)+'px';
+    });
+    work.classList.add('deck');
+  } else {
+    markers.forEach(marker=>marker.style.removeProperty('top'));
+    work.style.removeProperty('--paint');
+  }
+  if (restore) markers[oldIndex].scrollIntoView({behavior:'instant'});
+  active = -1;
+  paint();
+}
+
+function selectSlide(index) {
+  if (index === active) return;
+  const previous = active;
+  active = index;
+  shortcuts.forEach((link,i) => i===index ? link.setAttribute('aria-current','step') : link.removeAttribute('aria-current'));
+  if (!deck) return;
+  work.style.setProperty('--direction',previous > index ? -1 : 1);
+  work.style.setProperty('--paint',palette[index]);
+  projects.forEach((project,i) => {
+    project.classList.toggle('leaving',i === previous);
+    project.classList.toggle('current',i === index);
+  });
+}
+
+// Suspend the slide deck when a short viewport or large text needs more space.
+// With reduced motion the page acts as a conventional list of projects.
 function paint() {
   frame = 0;
   const h = window.innerHeight;
   const workTop = work.getBoundingClientRect().top;
   const aboutTop = about.getBoundingClientRect().top;
   const contactTop = contact.getBoundingClientRect().top;
-  const positions = projects.map(p => p.getBoundingClientRect().top);
-  const active = positions.findLastIndex(y => y < h * .55);
-  const isEnd = h + window.scrollY >= document.documentElement.scrollHeight - 3;
-  const section = contactTop < h * .45 || isEnd ? '#iletisim' : aboutTop < h * .45 ? '#hakkimda' : workTop < h * .45 ? '#projeler' : '#giris';
-  if (section !== currentSection) {
-    currentSection = section;
-    navLinks.forEach(link => link.hash === section ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+  const progress = deck ? Math.max(0,Math.min(projects.length-1,-workTop/step)) : 0;
+  const index = deck ? Math.round(progress) : Math.max(0,markers.findLastIndex(m=>m.getBoundingClientRect().top<h*.55));
+  const isEnd = h + scrollY >= document.documentElement.scrollHeight-3;
+  const section = contactTop < h*.45 || isEnd ? '#iletisim' : aboutTop < h*.45 ? '#hakkimda' : workTop < h*.45 ? '#projeler' : '#giris';
+  if (section !== lastSection) {
+    lastSection = section;
+    links.forEach(link=>link.hash === section ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
   }
-  if (currentProject !== active || !shortcuts.some(a=>a.hasAttribute('aria-current'))) {
-    currentProject = active;
-    shortcuts.forEach((link,i) => i === Math.max(0,active) ? link.setAttribute('aria-current','step') : link.removeAttribute('aria-current'));
-  }
-  topbar.classList.toggle('scrolled',window.scrollY > 28);
+  topbar.classList.toggle('scrolled',scrollY>28);
+  selectSlide(index);
   if (reduced.matches) return;
-  offset(portrait,'--float',Math.min(window.scrollY,h)*.15);
-  const canPin = h > 650;
-  projects.forEach((project,i) => {
-    const y = positions[i];
-    if (y > 1.2*h || y < -1.2*h) return;
-    const enter = clamp(y/h), leave = canPin && i < projects.length-1 ? clamp(1-positions[i+1]/h) : 0;
-    const scale = Math.min(1,h/900);
-    offset(project,'--recede',-84*leave*scale);
-    offset(project,'--art-y',(86*enter-78*leave)*scale);
-    offset(project,'--back-y',-125*enter*scale);
-    offset(project,'--info-y',(25*enter+45*leave)*scale);
-    offset(project,'--detail-y',(-100*enter+50*leave)*scale);
-    project.style.setProperty('--fade',1-clamp(leave*1.05));
-  });
-  offset(about,'--photo-y',(clamp(aboutTop/h)-.3)*65);
-  offset(contact,'--plane-y',(clamp(contactTop/h)-.45)*120);
+  const first = clamp(scrollY/h);
+  offset(portrait,'--float',first*h*.19);
+  portrait.style.setProperty('--scroll',first.toFixed(3));
+  if (deck) {
+    const phase = (progress-index)*2;
+    const entry = clamp(workTop/h);
+    const exit = clamp(1-aboutTop/h);
+    const shift = phase-entry+exit;
+    projects[index].style.setProperty('--phase',shift.toFixed(3));
+    projects[index].style.setProperty('--depth',(1-Math.abs(shift)*.072).toFixed(3));
+    work.style.setProperty('--progress',progress/(projects.length-1));
+  } else {
+    projects.forEach(project=>{
+      const y = project.getBoundingClientRect().top;
+      if(y < h && y > -project.offsetHeight) {
+        project.style.setProperty('--phase',(-y/h).toFixed(3));
+      }
+    });
+  }
+  offset(about,'--photo-y',(clamp(aboutTop/h)-.3)*85);
+  offset(contact,'--plane-y',(clamp(contactTop/h)-.45)*140);
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(paint);
 }
 window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',schedule);
-window.addEventListener('pageshow',schedule);
-document.fonts.ready.then(schedule);
-reduced.addEventListener('change',() => {
-  [portrait,...projects,about,contact].forEach(el => {
-    for (const name of Array.from(el.style)) if (name !== '--pin') el.style.removeProperty(name);
-  });
-  schedule();
+window.addEventListener('resize',()=>{
+  // Do not recenter a project just because the phone address bar collapsed.
+  if (innerWidth !== width || !matchMedia('(pointer:coarse)').matches || Math.abs(innerHeight-height)>165) {
+    width=innerWidth;
+    height=innerHeight;
+    layout();
+  } else schedule();
 });
-projects.forEach(project => {
-  project.addEventListener('focusin',event => {
-    if (event.target.matches(':focus-visible') && currentProject !== projects.indexOf(project)) {
-      project.previousElementSibling.scrollIntoView({block:'start',behavior:'instant'});
+window.addEventListener('pageshow',schedule);
+reduced.addEventListener('change',() => {
+  [portrait,about,contact].forEach(el=>el.removeAttribute('style'));
+  fly();
+  layout();
+});
+projects.forEach((project,i)=>{
+  project.addEventListener('focusin',event=>{
+    if (event.target.matches(':focus-visible') && (active !== i || lastSection !== '#projeler')) {
+      markers[i].scrollIntoView({block:'start',behavior:'instant'});
+      paint();
     }
   });
 });
-const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
-window.addEventListener('pointermove',event => {
-  if (!finePointer.matches || reduced.matches || window.scrollY > window.innerHeight) return;
-  offset(portrait,'--x',(event.clientX/innerWidth-.5)*16);
-  offset(portrait,'--y',(event.clientY/innerHeight-.5)*13);
-},{passive:true});
-paint();
+
+// Pointer displacement is anchored to each object, not the whole window.
+function parallax(element,event,amount) {
+  const box = element.getBoundingClientRect();
+  const x = clamp((event.clientX-box.left)/box.width)-.5;
+  const y = clamp((event.clientY-box.top)/box.height)-.5;
+  offset(element,'--x',x*amount);
+  offset(element,'--y',y*amount);
+  element.style.setProperty('--turn',(x*10).toFixed(2)+'deg');
+  element.style.setProperty('--pitch',(-y*8).toFixed(2)+'deg');
+}
+function neutral(element) {
+  for(const k of ['--x','--y','--turn','--pitch']) element.style.removeProperty(k);
+}
+const posters = [portrait, ...all('.visual'), one('figure')];
+posters.forEach(el=>{
+  el.addEventListener('pointermove',event=>{
+    if (!finePointer.matches || reduced.matches) return;
+    parallax(el,event,el===portrait ? 23 : 18);
+  },{passive:true});
+  el.addEventListener('pointerleave',()=>neutral(el));
+});
+
+const appearances = new IntersectionObserver(entries=>{
+  for (const entry of entries) {
+    if (entry.isIntersecting) entry.target.classList.add('seen');
+    else if (entry.boundingClientRect.top > 0) entry.target.classList.remove('seen');
+  }
+},{threshold:.08});
+[one('.story'),one('figure'),one('.invite')].forEach(el=>appearances.observe(el));
+layout();
+document.fonts.ready.then(()=>{
+  // Recheck measured content if font substitution changed line breaks.
+  if (!isCompact.matches && !reduced.matches) {
+    const fits = projects.every(p=>p.offsetHeight<=innerHeight+1);
+    if (fits !== deck) layout();
+  }
+  schedule();
+});

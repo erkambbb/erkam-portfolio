@@ -86,9 +86,13 @@ nav a[aria-current]::after { transform: scaleX(1) }
 .hello { width: fit-content; position: relative; font-size: clamp(2.15rem,min(3.4vw,5.6svh),3.5rem); transform: rotate(-5deg); margin: 0 0 .38em .04em }
 .hello svg { position: absolute; width: .78em; height: .78em; top: 0; left: calc(100% + .2em); color: var(--red); transform: rotate(-4deg) }
 h1 { font-size: clamp(5rem,min(9.2vw,15.6svh),9rem); letter-spacing: -.054em; line-height: 1.015; font-weight: 800; margin-left: -.053em; color: var(--ink) }
-h1 > span { color: var(--blue); white-space: nowrap }
+h1 { position: relative; width: max-content; max-width: 100% }
+.name-row { display: block; white-space: nowrap; perspective: 800px }
+.name-row:nth-child(2) { color: var(--blue) }
+.glyph { display: inline-block; transform-origin: 50% 85% }
+.swash { position: absolute; color: var(--red); right: 2%; width: 43%; height: 15%; bottom: -10.4%; transform: rotate(-2deg) }
 .period { display: inline-block; width: .158em; height: .158em; margin-left: .055em; background: var(--red); border-radius: 50%; color: transparent; overflow: hidden; vertical-align: baseline }
-.lead { font-size: clamp(1.2rem,min(1.88vw,3.1svh),1.9rem); font-weight: 550; letter-spacing: -.026em; line-height: 1.38; margin: clamp(1.35rem,3.6svh,2.4rem) 0 0; color: var(--text) }
+.lead { font-size: clamp(1.2rem,min(1.88vw,3.1svh),1.9rem); font-weight: 550; letter-spacing: -.026em; line-height: 1.38; margin: clamp(1.7rem,4.6svh,3rem) 0 0; color: var(--text) }
 .actions { margin-top: clamp(1.85rem,4.6svh,3.2rem); gap: clamp(1.3rem,2.15vw,2.6rem) }
 .main-cta,.visit { justify-content: center; width: fit-content; gap: .72em; border-radius: 40px; line-height: 1.4; padding: 1.08em 1.65em; font-weight: 700; color: white; letter-spacing: -.015em; transition: transform .32s var(--ease),background .3s,box-shadow .3s }
 .main-cta { background: var(--blue); font-size: clamp(1rem,1.18vw,1.22rem); box-shadow: 0 6px 16px #305df621 }
@@ -114,9 +118,8 @@ h1 > span { color: var(--blue); white-space: nowrap }
   background: radial-gradient(circle, #84adf6 1.4px,transparent 1.7px) 0 0/14px 14px;
   mask-image: radial-gradient(ellipse closest-side,black 65%,transparent 100%); opacity: .62;
 }
-.flight { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 2.5; stroke-dasharray: 7 9; transform: translate3d(var(--x,0px),var(--y,0px),0) }
-.plane { width: 16.5%; left: 86%; top: 1%; transform: translate3d(var(--x,0px),var(--y,0px),0) rotate(-5deg); filter: drop-shadow(1px 3px 0 #102f6322) }
-.cutout { width: 90%; height: 90%; left: 5%; top: 3.8%; transform: rotate(-3deg); filter: drop-shadow(1px 7px 6px #0f295121) }
+.flight { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-width: 2.5; transform: translate3d(var(--x,0px),var(--y,0px),0) }
+.cutout { width: 90%; height: 90%; left: 5%; top: 3.8%; transform: perspective(900px) rotateY(var(--turn,0deg)) rotateX(var(--pitch,0deg)) rotate(-3deg); filter: drop-shadow(1px 7px 6px #0f295121) }
 .cutout image { filter: grayscale(1) contrast(1.06) brightness(1.055) }
 .artwork .star1 { width: 9%; height: 11%; left: 12%; top: 12%; color: var(--blue); transform: rotate(-10deg) }
 .artwork .star2 { width: 4.5%; height: 5%; left: 21%; top: 9%; color: var(--red); transform: rotate(14deg) }
@@ -130,15 +133,17 @@ h1 > span { color: var(--blue); white-space: nowrap }
 /* Work */
 h2,h3 { font-weight: 800; line-height: 1.12; letter-spacing: -.049em }
 h2 { font-size: clamp(2.6rem,5vw,5.5rem) }
-.work { background: var(--sky); position: relative; isolation: isolate; overflow: clip }
+.stage { display: contents }
+.work { background: var(--paint,var(--sky)); transition: background-color .6s var(--ease); position: relative; isolation: isolate; overflow: clip }
 .work-head { position: sticky; top: 4.6rem; width: var(--inner); margin: auto; height: clamp(5rem,12svh,9rem); display: flex; align-items: center; justify-content: space-between; z-index: 10; pointer-events: none }
 .work-head h2 { font-size: clamp(1.68rem,2.6vw,2.6rem) }
 .jump { gap: .1rem; pointer-events: auto }
 .jump a { width: 2rem; height: 2.75rem; display: grid; place-items: center }
 .jump a::before { content: ""; width: .66rem; height: .66rem; background: var(--ink); opacity: .27; border-radius: 12px; transition: width .4s var(--ease),opacity .25s,background .25s }
 .jump a[aria-current]::before { opacity: 1; width: 1.7rem; background: var(--blue) }
-.project { position: sticky; top: var(--pin,0px); background: var(--panel); isolation: isolate; min-height: max(100svh,39rem); display: flex; align-items: center; padding: clamp(8.4rem,20svh,14rem) 0 clamp(3rem,7svh,5rem); }
-.project:not(:first-of-type)::before {
+.project { position: relative; background: var(--panel); isolation: isolate; min-height: max(100svh,39rem); display: flex; align-items: center; padding: clamp(8.4rem,20svh,14rem) 0 clamp(3rem,7svh,5rem); }
+.work:not(.deck) .work-head { position: relative }
+.work:not(.deck) .project:not(:first-of-type)::before {
   content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(2rem,7svh,6rem); background: var(--panel);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 65' preserveAspectRatio='none'%3E%3Cpath d='M0 35Q182 0 412 32T896 37T1440 24V65H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
@@ -149,21 +154,18 @@ h2 { font-size: clamp(2.6rem,5vw,5.5rem) }
 .cozum { --panel: #eaf2ff; --spot: #ccddff; --rotation: -3deg }
 .cipos { --panel: #fef0ed; --spot: #ffd6d0; --rotation: 2deg }
 .kovan { --panel: #e5ecff; --spot: #cad7ff; --rotation: -2deg }
-.showcase { width: var(--inner); margin: auto; display: grid; align-items: center; grid-template-columns: 36% 55%; justify-content: space-between; transform: translate3d(0,var(--recede,0),0); opacity: var(--fade,1) }
+.showcase { width: var(--inner); margin: auto; display: grid; align-items: center; grid-template-columns: 36% 55%; justify-content: space-between }
 .showcase:focus-visible { outline: none }
-.project-info { position: relative; z-index: 2; transform: translate3d(0,var(--info-y,0px),0) }
+.project-info { position: relative; z-index: 2; transform: translate3d(0,calc(-16px * var(--phase,0)),0) }
 .project-info .script { font-size: clamp(1.65rem,2.2vw,2.35rem); margin-bottom: .5em }
 h3 { font-size: clamp(3.2rem,5vw,5.7rem) }
 .project-info p:not(.script),.story p,dialog p { font-size: clamp(1rem,1.27vw,1.25rem); color: var(--text); line-height: 1.7; letter-spacing: -.012em; margin-top: 1.3em }
 .visit { margin-top: 2rem; background: var(--ink) }
-.visual { position: relative; isolation: isolate; transform: translate3d(0,var(--art-y,0px),0) }
-.visual::before { content: ""; position: absolute; inset: -13% -4%; background: var(--spot); z-index: -1; border-radius: 53% 47% 43% 57% / 40% 49% 51% 60%; transform: translateY(var(--back-y,0px)) rotate(-12deg) }
-.screen { border-radius: 15px; border: clamp(4px,.55vw,10px) solid white; overflow: hidden; transform: rotate(var(--rotation)); transition: transform .5s var(--ease); box-shadow: 0 23px 50px -19px #182f6954,0 4px 6px #0f1c370a }
+.visual { position: relative; isolation: isolate; transform: translate3d(0,calc(-36px * var(--phase,0)),0) scale(var(--depth,1)) }
+.visual::before { content: ""; position: absolute; inset: -13% -4%; background: var(--spot); z-index: -1; border-radius: 53% 47% 43% 57% / 40% 49% 51% 60%; transform: translateY(calc(65px * var(--phase,0))) rotate(calc(-12deg + 16deg * var(--phase,0))) }
+.screen { border-radius: 15px; border: clamp(4px,.55vw,10px) solid white; overflow: hidden; transform: perspective(1200px) rotateX(var(--pitch,0deg)) rotateY(var(--turn,0deg)) rotate(calc(var(--rotation) + var(--phase,0) * 4deg)); transition: transform .28s var(--ease),scale .42s var(--ease); box-shadow: 0 23px 50px -19px #182f6954,0 4px 6px #0f1c370a }
 .screen img,.team { display: block; height: auto; width: 100% }
-.accent,.tiny-plane { position: absolute; width: 12%; height: 22%; top: -25%; right: -6%; color: var(--red); transform: translateY(var(--detail-y,0px)) }
-.wide { width: 20%; right: 1%; top: -20%; transform: rotate(-9deg) }
-.tiny-plane { height: auto; width: 20%; top: -21% }
-.phone { width: 25%; height: auto; position: absolute; bottom: -11%; right: 3%; box-shadow: 0 9px 26px #1c2d5640; border-radius: 18px; border: 4px solid white; transform: translateY(var(--detail-y,0px)) rotate(-6deg) }
+.phone { width: 25%; height: auto; position: absolute; bottom: -11%; right: 3%; box-shadow: 0 9px 26px #1c2d5640; border-radius: 18px; border: 4px solid white; transform: translate3d(var(--x,0px),calc(var(--y,0px) - 35px * var(--phase,0)),0) rotate(-6deg); transition: transform .25s var(--ease) }
 
 /* Story and contact */
 .about,footer { position: relative; background: var(--paper); scroll-margin-top: 4.7rem }
@@ -172,7 +174,7 @@ h3 { font-size: clamp(3.2rem,5vw,5.7rem) }
 .repos { gap: 1rem; font-size: .93rem; flex-wrap: wrap; margin-top: 1.5rem; font-weight: 700; color: var(--blue) }
 .repos a,.bottom a { text-decoration: underline; text-underline-offset: 5px }
 .repos svg { color: var(--ink); width: 1.6rem; height: 1.6rem }
-figure { background: white; padding: 3%; position: relative; box-shadow: 0 17px 60px #1a367522,0 2px 6px #1a367515; transform: rotate(4deg) translateY(var(--photo-y,0)) }
+figure { background: white; padding: 3%; position: relative; box-shadow: 0 17px 60px #1a367522,0 2px 6px #1a367515; transform: perspective(1300px) rotateY(var(--turn,0deg)) rotateX(var(--pitch,0deg)) rotate(4deg) translateY(var(--photo-y,0)); transition: transform .25s var(--ease) }
 figure::before { content: ""; width: 40%; height: 11%; position: absolute; left: 30%; top: -5%; background: #a8c1ffb8; transform: rotate(-9deg); clip-path: polygon(0 0,100% 0,98% 25%,100% 42%,98% 60%,100% 71%,98% 85%,100% 100%,0 100%,1% 82%,0 60%,2% 41%,0 30%,1% 20%) }
 figcaption.script { text-align: center; padding: 5% 0 1%; font-size: clamp(1.3rem,2.1vw,2.6rem); color: var(--ink) }
 .award-rays { position: absolute; width: 14%; height: 17%; right: -10%; top: -12%; color: var(--red) }
@@ -203,7 +205,7 @@ dialog p { max-width: 68ch; font-size: 1rem; margin: .7rem 0 1rem }
 dialog img[hidden] { display: none }
 dialog img { height: auto; margin: auto; border-radius: 10px; border: 1px solid #c9d3e5 }
 dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
-.takeoff { position: fixed; inset: 0; z-index: 80; background: var(--blue); pointer-events: none; visibility: hidden; display: grid; place-content: center; text-align: center; color: white }
+.takeoff { position: fixed; inset: 0; z-index: 80; background: var(--red); pointer-events: none; visibility: hidden; display: grid; place-content: center; text-align: center; color: white; isolation: isolate; overflow: hidden }
 .takeoff img { width: clamp(6rem,12vw,10rem); margin: 0 auto 2rem }
 .takeoff strong { font-weight: 800; font-size: clamp(1.55rem,4vw,4rem); letter-spacing: -.06em }
 .departing .takeoff { visibility: visible; pointer-events: auto; animation: expand .36s var(--ease) both }
@@ -217,10 +219,9 @@ dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
   .main-cta:hover { transform: translateY(-4px); box-shadow: 0 12px 25px #305df638 }
   .main-cta:hover svg { transform: rotate(-12deg) }
   .socials a:hover { transform: translateY(-3px) }
-  .portrait:hover .smile { rotate: 14deg }
+  .portrait:hover .smile { rotate: 18deg }
   .portrait:hover .code-sticker { rotate: -8deg }
   .showcase:hover .visit,.close:hover { background: var(--blue); color: white }
-  .showcase:hover .screen { transform: scale(1.045) rotate(0) }
   .jump a:hover::before { opacity: 1; background: var(--blue) }
   .repos a:hover { color: var(--ink) }
 }
@@ -235,13 +236,9 @@ dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
   to { opacity: 1; transform: translate(64vw,-56vh) rotate(-17deg) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .copy > * { animation: up .66s var(--ease) backwards }
-  .copy h1 { animation-delay: .07s }
-  .lead { animation-delay: .14s }
-  .actions { animation-delay: .2s }
-  .artwork { animation: land .84s var(--ease) backwards }
-  .smile,.code-sticker,.star1,.star2,.doodle { animation: land .55s .28s var(--ease) backwards }
-  .plane { animation: drift 5s ease-in-out infinite }
+  .copy > p,.actions { animation: up .66s var(--ease) backwards }
+  .copy .lead { animation-delay: .47s }
+  .actions { animation-delay: .56s }
 }
 @media (max-width: 1100px) {
   :root { --bound: 90vw; --inner: 86vw }
@@ -284,7 +281,7 @@ dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
   .copy { width: 100%; text-align: center }
   .hello { font-size: clamp(1.85rem,4svh,2.55rem); margin: 0 auto .36em }
   .hello svg { width: .73em }
-  h1 { font-size: clamp(4rem,min(19vw,9.6svh),6rem); line-height: 1.015; letter-spacing: -.052em }
+  h1 { margin-inline: auto; font-size: clamp(4rem,min(19vw,9.6svh),6rem); line-height: 1.015; letter-spacing: -.052em }
   .lead { font-size: clamp(1rem,4.55vw,1.4rem); margin-top: 1.1rem }
   .actions { margin-top: 1.3rem; justify-content: center; gap: 1rem }
   .main-cta { padding: .92em 1.28em; font-size: .97rem }
@@ -293,7 +290,7 @@ dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
   .portrait { width: min(82vw,42svh,31rem); margin: 0 1.6vw 0 0 }
   .scroll { display: none }
   .edge { height: 2rem }
-  
+
   .work-head { height: 4.6rem; top: 4.15rem }
   .work-head h2 { font-size: clamp(1.35rem,5vw,1.8rem) }
   .jump { gap: 0 }
@@ -394,3 +391,152 @@ dialog img[data-screen=mobile] { max-width: min(100%,23rem) }
   .brand { width: 3.1rem }
   .hello { font-size: 1.6rem }
 }
+
+/* The paper plane flies along the same path that it draws. */
+.trail { stroke-dasharray: 7 9 }
+#jet image { filter: drop-shadow(1px 3px 0 #102f6322) }
+.portrait-switch { position: absolute; z-index: 2; inset: 0; border-radius: 50% }
+.portrait-switch:focus-visible { border-radius: 50%; outline: 3px dashed var(--blue) }
+.portrait .cutout image { transition: filter .55s var(--ease) }
+.portrait.colour .cutout image { filter: grayscale(0) brightness(1.08) }
+.portrait.colour .blue-paper { fill: #ff8274 }
+.cutout,.smile,.code-sticker { transition: transform .34s var(--ease),rotate .52s var(--ease) }
+.blue-paper,.flight { transition: fill .65s,transform .36s var(--ease) }
+.blue-paper { rotate: calc(29deg * var(--scroll,0)); scale: calc(1 - .17 * var(--scroll,0)) }
+.smile { translate: calc(-26% * var(--scroll,0)) calc(-110% * var(--scroll,0)) }
+.code-sticker { translate: calc(50% * var(--scroll,0)) calc(-190% * var(--scroll,0)) }
+.eyes { transform: translate(calc(var(--x,0px) * .41),calc(var(--y,0px) * .43)); transition: transform .24s }
+.eyes ellipse { transform-box: fill-box; transform-origin: center }
+.scrap { width: 1.65%; height: 3.2%; left: 50%; top: 50%; background: var(--red); z-index: -1; border-radius: 2px }
+.scrap:nth-child(3n) { background: #75b8ff; border-radius: 50%; aspect-ratio: 1; height: auto }
+.scrap:nth-child(3n + 1) { background: var(--blue) }
+.star1,.star2,.star3 { transform-origin: center }
+@keyframes letters {
+  0% { opacity: 0; transform: translateY(.47em) rotateX(85deg) rotate(-7deg) }
+  65% { opacity: 1; transform: translateY(-.045em) rotateX(-6deg) rotate(1deg) }
+  100% { transform: none }
+}
+@keyframes ink { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes spring {
+  0% { opacity: 0; scale: .24; rotate: -20deg }
+  64% { opacity: 1; scale: 1.11; rotate: 6deg }
+  100% { opacity: 1; scale: 1; rotate: 0deg }
+}
+@keyframes wink { 0%,84%,91%,100% { scale: 1 1 } 88% { scale: 1.14 .08 } }
+@keyframes glint {
+  0%,65%,100% { scale: 1; rotate: 0 }
+  77% { scale: .58; rotate: 45deg }
+  90% { scale: 1.16; rotate: 90deg }
+}
+@keyframes float-sticker { 0%,100% { margin-top: 0 } 50% { margin-top: -1.6% } }
+@media (prefers-reduced-motion:no-preference) {
+  .glyph { animation: letters .65s var(--delay) var(--ease) backwards }
+  h1 .period { animation: spring .6s .65s var(--ease) backwards }
+  .swash path { stroke-dasharray: 1; animation: ink .52s .68s var(--ease) backwards }
+  .blue-paper { animation: spring .88s var(--ease) backwards }
+  .cutout { animation: land .78s .12s var(--ease) backwards }
+  .smile { animation: spring .72s .54s var(--ease) backwards, float-sticker 5s 1s ease-in-out infinite }
+  .code-sticker { animation: spring .66s .7s var(--ease) backwards, float-sticker 4.4s 2s ease-in-out infinite reverse }
+  .eyes ellipse:last-child { animation: wink 4.6s 1.2s infinite }
+  .star1,.star2,.star3 { animation: glint 4s ease-in-out infinite }
+  .star2 { animation-delay: .22s }
+  .star3 { animation-delay: 1.95s }
+  .doodle { animation: land .56s .75s var(--ease) backwards }
+  #jet image { animation: drift 5s 1.7s ease-in-out infinite }
+}
+
+/* A pinned set of prints, with independent motion for the text, artwork and sticker. */
+.deck .stage { display: grid; position: sticky; top: 0; isolation: isolate; margin-top: calc(-1 * clamp(5rem,12svh,9rem)) }
+.deck::after { content: ""; display: block; height: var(--run) }
+.deck > div[id] { position: absolute; left: 0; height: 0; margin: 0; pointer-events: none }
+.deck .project { grid-area: 1/1; pointer-events: none; opacity: 0; background: transparent }
+.deck .project.current { opacity: 1; pointer-events: auto; z-index: 2 }
+.deck .project.leaving { z-index: 1; animation: depart .52s var(--ease) both }
+.deck .leaving .project-info { animation: fade-words .1s ease-out both }
+@keyframes fade-words { to { opacity: 0; translate: 0 calc(-15px * var(--direction)) } }
+.deck .current .project-info > * { animation: roll-in .49s .10s var(--ease) backwards }
+.deck .current h3 { animation-delay: .14s }
+.deck .current .project-info p:not(.script) { animation-delay: .18s }
+.deck .current .visit { animation-delay: .22s }
+.deck .current .visual { animation: deal .8s var(--ease) backwards }
+.deck .current .visual::before { animation: land .56s .05s var(--ease) backwards }
+.deck .current .sticker,.deck .current .phone { animation: spring .65s .24s var(--ease) backwards }
+.deck .work-head::before {
+  content: ""; width: 100%; height: 2px; background: #19264710;
+  position: absolute; bottom: 0; left: 0;
+}
+.deck .work-head::after {
+  content: ""; width: 100%; height: 2px; background: var(--blue); position: absolute;
+  bottom: 0; left: 0; transform-origin: left; transform: scaleX(calc(.2 + .8 * var(--progress,0)));
+}
+.jump a { position: relative }
+.jump img { display: none }
+@media (min-width: 951px) {
+  .jump { gap: 12px }
+  .jump a { width: clamp(3.4rem,5.4vw,5rem); height: 3.8rem; transition: transform .4s var(--ease) }
+  .jump a::before { display: none }
+  .jump img {
+    width: 100%; height: auto; display: block; border: 2px solid white; border-radius: 6px;
+    box-shadow: 0 2px 8px #16265225; opacity: .67; transition: opacity .22s,transform .3s var(--ease);
+    aspect-ratio: 1.66; object-fit: cover; outline-offset: 1px;
+  }
+  .jump a[aria-current] img { opacity: 1; outline: 2px solid var(--blue); transform: rotate(-4deg) }
+  .jump a:hover img,.jump a:focus-visible img { opacity: 1; transform: translateY(-5px) rotate(4deg) scale(1.1) }
+}
+@media (max-width: 730px), (max-width: 950px) and (max-aspect-ratio: 4/5) {
+  .deck .stage { margin-top: -4.6rem }
+  .deck .project-info { transform: translateY(calc(-8px * var(--phase,0))) }
+  .deck .visual { transform: translateY(calc(-16px * var(--phase,0))) scale(var(--depth,1)) }
+}
+@keyframes deal {
+  0% { opacity: 0; translate: 12% calc(68% * var(--direction)); rotate: calc(15deg * var(--direction)); scale: .83 }
+  19% { opacity: 1 }
+  70% { translate: 0 calc(-2% * var(--direction)); rotate: calc(-1deg * var(--direction)); scale: 1.015 }
+  100% { translate: 0 0; rotate: 0deg; scale: 1 }
+}
+@keyframes roll-in {
+  from { opacity: 0; translate: 0 calc(38px * var(--direction)); rotate: calc(2deg * var(--direction)) }
+  to { opacity: 1; translate: 0 0; rotate: 0deg }
+}
+@keyframes depart {
+  0% { opacity: 1; translate: 0 0 }
+  80%,100% { opacity: 0; translate: -3% calc(-13% * var(--direction)); scale: .88; rotate: calc(-5deg * var(--direction)) }
+}
+@keyframes clap { 0%,58%,86%,100% { rotate: -11deg } 72%,76% { rotate: 0deg } }
+@keyframes beat { from { scale: 1 .35 } to { scale: 1 1.12 } }
+@keyframes writing { 0%,68%,100% { rotate: 0deg } 76% { rotate: 12deg } 86% { rotate: -6deg } }
+.sticker {
+  position: absolute; width: 18%; height: auto; bottom: -10%; right: -6%; color: var(--ink);
+  filter: drop-shadow(0 6px 5px #14244828); transition: transform .35s var(--ease);
+  transform: translate3d(calc(-1.65 * var(--x,0px)),calc(var(--phase,0) * -31px - var(--y,0px)),0) rotate(8deg);
+}
+.lid { transform-origin: 16px 60px; rotate: -11deg }
+.sticker.tiny-plane { top: -16%; width: 19%; bottom: auto }
+.sticker.audio { right: -4%; bottom: -7% }
+.sticker.pen { transform-origin: bottom left }
+.audio g path { transform-origin: center; transform-box: fill-box }
+@media (prefers-reduced-motion:no-preference) {
+  .current .lid { animation: clap 3s ease-in-out infinite }
+  .current .audio g path { animation: beat .7s ease-in-out infinite alternate }
+  .current .audio g path:nth-child(2n) { animation-delay: -.48s }
+  .current .audio g path:nth-child(3n) { animation-duration: .42s }
+  .current .pen path,.current .pen circle { transform-origin: 14px 132px; animation: writing 3.6s ease-in-out infinite }
+  .story.seen > *, .invite.seen > * { animation: up .7s var(--ease) backwards }
+  :is(.story,.invite).seen > :nth-child(2) { animation-delay: .08s }
+  :is(.story,.invite).seen > :nth-child(3) { animation-delay: .15s }
+  .story.seen > :nth-child(4) { animation-delay: .22s }
+  .story.seen > :nth-child(5) { animation-delay: .27s }
+  figure.seen { animation: land .85s var(--ease) backwards }
+  figure.seen::before { animation: tape .48s .47s var(--ease) backwards; transform-origin: left }
+  .seen .award-rays { animation: spring .5s .76s var(--ease) backwards }
+}
+@keyframes tape { from { clip-path: inset(0 100% 0 0) } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .showcase:hover .screen { scale: 1.04 }
+  .project-info:hover .visit { translate: 0 -3px }
+}
+.air-path { width: 100%; height: 28vh; position: absolute; top: 29%; left: 0; z-index: -1; stroke: #ffffff90; stroke-width: 2.5; fill: none; stroke-dasharray: .01 .013 }
+.takeoff-sky { position: absolute; z-index: -1; inset: 0; background: var(--blue) }
+.departing .takeoff-sky { animation: expand .42s .055s var(--ease) both }
+.departing .air-path { animation: fly-path .71s ease-in-out backwards }
+@keyframes fly-path { 0% { clip-path: inset(0 100% 0 0) } 100% { clip-path: inset(0) } }

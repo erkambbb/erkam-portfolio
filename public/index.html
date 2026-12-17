@@ -51,7 +51,13 @@
       <div class="intro">
         <div class="copy">
           <p class="hello script"><span data-en="Hey, I’m">Selam, ben</span><svg aria-hidden="true"><use href="#rays"/></svg></p>
-          <h1 id="name">Erkam<br><span>Bilal Bal<span class="period">.</span></span></h1>
+          <h1 id="name" aria-label="Erkam Bilal Bal">
+            <span class="name-row">Erkam</span>
+            <span class="name-row">Bilal Bal<span class="period">.</span></span>
+            <svg class="swash" aria-hidden="true" viewBox="0 0 240 36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+              <path pathLength="1" d="M5 23Q70 3 234 7Q128 10 46 31"/>
+            </svg>
+          </h1>
           <p class="lead" data-en="Designer and software developer">Tasarımcı ve yazılım geliştirici</p>
           <div class="actions">
             <a class="main-cta" href="#projeler"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="View projects">Projelerimi gör</span></a>
@@ -61,14 +67,23 @@
             </div>
           </div>
         </div>
-        <div class="portrait" role="img" aria-label="Erkam Bilal Bal" >
+        <div class="portrait">
+          <button class="portrait-switch" type="button" aria-pressed="false" aria-label="Portreyi renklendir" data-label="Show portrait in colour"></button>
           <div class="artwork" aria-hidden="true">
             <div class="dots"></div>
             <svg viewBox="0 0 600 600" class="blue-paper">
               <path d="M73 186C147 80 305 38 423 97c97 49 159 197 130 307-34 108-178 146-321 122-120-21-196-102-202-178-4-56 5-108 43-162Z"/>
             </svg>
-            <svg class="flight" viewBox="0 0 600 600"><path d="M291 192C337 155 460 173 491 128C522 81 456 70 459 109C462 151 510 146 551 80"/></svg>
-            <img class="plane" src="assets/plane.svg" alt="">
+            <svg class="flight" viewBox="0 0 600 600">
+              <defs>
+                <path id="route" d="M-840 604C-632 458-322 726-130 503S-36 212 20 225C66 231 27 317-25 290C-68 264 16 144 163 161S455 192 491 128C522 81 456 70 459 109C462 151 505 155 566 49"/>
+                <mask id="draw" maskUnits="userSpaceOnUse" x="-900" y="0" width="1520" height="700">
+                  <use href="#route" stroke="white" stroke-width="7" id="trail"/>
+                </mask>
+              </defs>
+              <use href="#route" class="trail" mask="url(#draw)"/>
+              <g id="jet" transform="translate(566 49) rotate(-8)"><image href="assets/plane.svg" x="-50" y="-41" width="100" height="82"/></g>
+            </svg>
             <svg class="cutout" viewBox="0 0 1254 1254">
               <defs>
                 <path id="trim" d="M69 1086 98 1050 164 1010 295 964 363 930 424 907 450 893 455 847 427 799 406 742 389 720 374 653 378 617 392 603 368 544 370 505 344 459 353 445 330 411 346 393 342 356 366 341 375 313 403 300 401 280 462 249 467 231 522 218 549 205 586 209 622 194 658 194 685 188 727 205 747 231 773 237 786 265 814 281 820 311 844 350 822 375 837 401 820 419 827 485 821 540 813 578 818 592 838 585 850 618 843 672 825 727 800 753 782 811 772 840 776 884 807 897 832 919 933 953 1020 974 1185 1058 1217 1114 1195 1131 1124 1142 1107 1159 1030 1173 972 1199 903 1197 867 1217 759 1216 725 1232 618 1224 536 1234 498 1224 395 1221 366 1207 291 1200 245 1184 185 1172 153 1153 92 1140Z"/>
@@ -79,7 +94,14 @@
             </svg>
             <svg class="star1"><use href="#spark"/></svg><svg class="star2"><use href="#spark"/></svg>
             <svg class="star3"><use href="#spark"/></svg>
-            <img class="smile" src="assets/happy.svg" alt="">
+            <svg class="smile" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
+ <path fill="#ff5b51" stroke="white" stroke-width="5" stroke-linejoin="round" d="M72 18C84-4 106 3 104 29c20-11 39 9 23 29 22 1 17 31-5 32 17 21-4 39-25 26 0 26-27 32-34 8-17 21-37 7-29-14-25 6-32-20-13-31C-4 68 3 45 25 46 14 20 39 12 52 27 54 3 67 4 72 18Z"/>
+ <g fill="#17213e" transform="rotate(5 72 72)">
+ <g class="eyes"><ellipse cx="57" cy="58" rx="5" ry="10"/>
+ <ellipse cx="86" cy="58" rx="5" ry="10"/></g>
+ <path d="M44 78c6 31 51 30 57-1" stroke="#17213e" stroke-width="5.4" stroke-linecap="round" fill="none"/>
+ </g>
+</svg>
             <svg class="code-sticker" viewBox="0 0 144 86">
               <g fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path stroke="white" stroke-width="30" d="M43 21 15 44 44 65M82 15 61 71M100 21 129 43 101 66"/>
@@ -97,13 +119,14 @@
       <div class="work-head">
         <h2 id="work-heading"><span data-en="Selected work">Seçili projeler</span><span class="period">.</span></h2>
         <div class="jump" aria-label="Proje seç" data-label="Choose a project" role="group">
-          <a href="#zekpens" aria-label="ZekPen’s"></a>
-          <a href="#filmlocate" aria-label="FilmLocate"></a>
-          <a href="#cozum" aria-label="Çözüm İşitme"></a>
-          <a href="#cipos" aria-label="ÇiPOS"></a>
-          <a href="#kovan" aria-label="Kovan"></a>
+          <a href="#zekpens" aria-label="ZekPen’s"><img src="assets/zekpens.jpg" alt="" loading="lazy"></a>
+          <a href="#filmlocate" aria-label="FilmLocate"><img src="assets/film.jpg" alt="" loading="lazy"></a>
+          <a href="#cozum" aria-label="Çözüm İşitme"><img src="assets/cozum.jpg" alt="" loading="lazy"></a>
+          <a href="#cipos" aria-label="ÇiPOS"><img src="assets/cipos.png" alt="" loading="lazy"></a>
+          <a href="#kovan" aria-label="Kovan"><img src="assets/kovan.jpg" alt="" loading="lazy"></a>
         </div>
       </div>
+      <div class="stage">
       <div id="zekpens" aria-hidden="true"></div>
       <article class="project zekpens">
         <a class="showcase" href="https://zekpens.com/" data-travel="ZekPen’s">
@@ -115,7 +138,17 @@
           </div>
           <div class="visual">
             <div class="screen"><img loading="lazy" src="assets/zekpens.jpg" width="1440" height="890" alt="ZekPen’s"></div>
-            <svg class="accent" aria-hidden="true"><use href="#rays"/></svg>
+            <svg class="sticker pen" viewBox="0 0 146 146" aria-hidden="true">
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <path fill="white" stroke="white" stroke-width="14" d="m14 132 15-58 22-8 57-55q10-9 21 3t5 22L78 92l-8 24Z"/>
+                <path d="m14 132 15-58 22-8 26 24-7 26Z" fill="#ffdf9b" stroke="currentColor" stroke-width="4"/>
+                <path d="m46 61 54-53q10-7 24 6t10 23L82 92Z" fill="#ff655c" stroke="currentColor" stroke-width="4"/>
+                <path d="m50 58 33 31 9-10-32-31Z" fill="#fff" stroke="currentColor" stroke-width="4"/>
+                <path d="m74 49 30-29" stroke="white" stroke-width="5"/>
+                <path d="m14 132 31-32" stroke="currentColor" stroke-width="4"/>
+                <circle cx="47" cy="98" r="6" fill="currentColor"/>
+              </g>
+            </svg>
           </div>
         </a>
       </article>
@@ -130,7 +163,17 @@
           </div>
           <div class="visual">
             <div class="screen"><img loading="lazy" src="assets/film.jpg" width="1366" height="845" alt="FilmLocate"></div>
-            <svg class="accent" aria-hidden="true"><use href="#spark"/></svg>
+            <svg class="sticker clapper" viewBox="0 0 154 150" aria-hidden="true">
+              <g stroke-linejoin="round">
+                <rect x="10" y="58" width="132" height="84" rx="10" fill="currentColor" stroke="white" stroke-width="7"/>
+                <path d="M14 84h123M32 100h86m-86 21h36m15 0h35" stroke="white" stroke-width="5"/>
+                <path d="m28 63 13 18m17-18 13 18m17-18 13 18m17-18 13 18" stroke="#fff" stroke-width="12"/>
+                <g class="lid">
+                  <rect x="10" y="31" width="132" height="30" rx="7" fill="#ff584f" stroke="white" stroke-width="7"/>
+                  <path d="m30 57 15-22m14 22 15-22m14 22 15-22m14 22 15-22" stroke="white" stroke-width="12"/>
+                </g>
+              </g>
+            </svg>
           </div>
         </a>
       </article>
@@ -145,7 +188,12 @@
           </div>
           <div class="visual">
             <div class="screen"><img loading="lazy" src="assets/cozum.jpg" width="1440" height="890" alt="Çözüm İşitme"></div>
-            <svg class="accent wide" aria-hidden="true"><use href="#wave"/></svg>
+            <svg class="sticker audio" viewBox="0 0 140 112" aria-hidden="true">
+              <rect x="5" y="6" width="130" height="99" rx="46" fill="#3767fd" stroke="white" stroke-width="7"/>
+              <g stroke="white" stroke-linecap="round" stroke-width="8">
+                <path d="M28 48v16"/><path d="M42 37v37"/><path d="M56 24v64"/><path d="M70 42v28"/><path d="M84 30v52"/><path d="M98 36v40"/><path d="M112 48v16"/>
+              </g>
+            </svg>
           </div>
         </a>
       </article>
@@ -175,10 +223,11 @@
           </div>
           <div class="visual">
             <div class="screen"><img loading="lazy" src="assets/kovan.jpg" width="1280" height="720" alt="Kovan GCS"></div>
-            <img class="tiny-plane" src="assets/plane.svg" width="128" height="104" alt="">
+            <img class="sticker tiny-plane" src="assets/plane.svg" width="128" height="104" alt="">
           </div>
         </a>
       </article>
+      </div>
     </section>
     <section class="about" id="hakkimda" aria-labelledby="bio">
       <div class="bio-wrap">
@@ -231,6 +280,10 @@
     <img data-screen="desktop" src="assets/cipos.png" width="1440" height="900" alt="ÇiPOS" loading="lazy">
     <img data-screen="mobile" src="assets/cipos-mobile.png" width="412" height="868" alt="ÇiPOS" loading="lazy" hidden>
   </dialog>
-  <div class="takeoff" aria-hidden="true"><img src="assets/plane.svg" alt=""><strong></strong></div>
+  <div class="takeoff" aria-hidden="true">
+    <div class="takeoff-sky"></div>
+    <svg viewBox="0 0 1000 260" class="air-path" preserveAspectRatio="none"><path pathLength="1" d="M-35 130Q140 165 241 108T500 95T750 125T1050 12"/></svg>
+    <img src="assets/plane.svg" alt=""><strong></strong>
+  </div>
 </body>
 </html>

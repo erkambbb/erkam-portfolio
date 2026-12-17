@@ -10,6 +10,12 @@ npm run start
 
 Yerel adres [127.0.0.1 bağlantı noktası 4183](http://127.0.0.1:4183/). Önizlemeyi belirli bir ülkeden denemek için `PREVIEW_COUNTRY=TR npm run start` veya `PREVIEW_COUNTRY=DE npm run start` kullanılabilir. Tarayıcıda daha önce dil seçildiyse bu tercih önceliklidir. Yeni ziyaretçi davranışını ayrı bir tarayıcı profilinde görebilirsiniz.
 
+## Etkileşimler
+
+Portreye dokunduğunuzda fotoğraf renklenir ve kâğıt uçak yeniden havalanır. Projeler arasında kaydırarak veya üstteki küçük görselleri seçerek gezebilirsiniz. Bir projeyi açarken kısa uçuş animasyonu sırasında Esc tuşuyla geçişi iptal edebilirsiniz. ÇiPOS seçildiğinde örnek verilerle hazırlanan masaüstü ve mobil ekranlar açılır.
+
+Ekran yüksekliği projeyi tek seferde göstermeye yetmiyorsa veya cihazda hareket azaltma açıksa projeler alt alta gösterilir.
+
 ## İçerik ve yayın
 
 * `public/index.html` içindeki Türkçe metinlerin İngilizce karşılığı aynı öğenin `data-en` veya `data-label` niteliğinde duruyor.
