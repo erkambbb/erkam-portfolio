@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#f3f7ff">
   <title>Erkam Bilal Bal — Tasarımcı ve Yazılım Geliştirici</title>
   <meta name="description" content="Erkam Bilal Bal’ın web tasarımı, yazılım ve İHA projeleri. FilmLocate, ZekPen’s, ÇiPOS ve Arı Kovanı İHA yer kontrol istasyonu.">
   <link rel="icon" href="assets/monogram.svg">
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jakarta-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/erkam.jpeg" as="image">
+  <script defer src="scene.js"></script>
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
 </head>
@@ -19,254 +19,105 @@
       <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 6.5 7.4 5.7a2 2 0 0 0 2.2 0l7.4-5.7"/></symbol>
       <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.36-3.91-1.36-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.03 1.78 2.72 1.27 3.38.98.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.51-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.17 11.17 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.79.11 3.08a4.5 4.5 0 0 1 1.21 3.13c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.14c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></symbol>
       <symbol id="grid" viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="13" y="14" width="8" height="8" rx="2"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="2" transform="rotate(17 18 6)"/></symbol>
-      <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
-      <symbol id="rays" viewBox="0 0 80 80"><path d="M10 44 14 9M32 51 57 21M43 69 75 59" stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none"/></symbol>
-      <symbol id="spark" viewBox="0 0 50 60"><path fill="currentColor" d="M25 0Q27 27 50 30 27 33 25 60 22 33 0 30 22 27 25 0Z"/></symbol>
-      <symbol id="wave" viewBox="0 0 130 40"><path d="M6 32C21-7 34 50 50 18S75 50 94 16Q102 3 123 10" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="M3 7 12 2 21 7V17L12 22 3 17ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.5 7"/></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M21 5v6h-6M21 11a9 9 0 1 0-2.5 7"/></symbol>
+      <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
     </defs>
   </svg>
-  <a class="skip" href="#projeler" data-en="Skip to projects">Projelere geç</a>
-  <header class="top">
-    <div class="bar">
-      <a href="#giris" class="brand" aria-label="Erkam Bilal Bal"><img src="assets/monogram.svg" width="80" height="51" alt=""></a>
-      <nav id="menu" aria-label="Ana menü" data-label="Main menu">
-        <a href="#giris" aria-current="location" data-en="Home">Ana sayfa</a>
-        <a href="#projeler" data-en="Projects">Projelerim</a>
-        <a href="#hakkimda" data-en="About me">Hakkımda</a>
-        <a href="#iletisim" class="nav-contact" data-en="Contact">İletişim</a>
-      </nav>
-      <div class="tools">
-        <div class="language" role="group" aria-label="Dil seçimi" data-label="Language">
-          <button type="button" lang="tr" aria-pressed="true" aria-label="Türkçe">TR</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
-        </div>
-        <a class="contact" href="#iletisim"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact">İletişim</span></a>
-        <button class="hamburger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü" data-label="Menu"><span></span><span></span></button>
-      </div>
+  <header>
+    <div class="brand"><img src="assets/monogram.svg" alt="">
+      <div><h1>Erkam Bilal Bal</h1><span data-en="Designer and software developer">Tasarımcı ve yazılım geliştirici</span></div>
     </div>
+    <nav>
+      <button data-open="work"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="Projects">Projeler</span></button>
+      <button data-open="about"><span data-en="About me">Hakkımda</span></button>
+      <div class="language"><button lang="tr" aria-pressed="true">TR</button><span>/</span><button lang="en" aria-pressed="false">EN</button></div>
+      <button class="contact" data-open="contact"><span data-en="Contact">İletişim</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </nav>
   </header>
-  <main>
-    <section class="hero" id="giris" aria-labelledby="name">
-      <div class="intro">
-        <div class="copy">
-          <p class="hello script"><span data-en="Hey, I’m">Selam, ben</span><svg aria-hidden="true"><use href="#rays"/></svg></p>
-          <h1 id="name" aria-label="Erkam Bilal Bal">
-            <span class="name-row">Erkam</span>
-            <span class="name-row">Bilal Bal<span class="period">.</span></span>
-            <svg class="swash" aria-hidden="true" viewBox="0 0 240 36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-              <path pathLength="1" d="M5 23Q70 3 234 7Q128 10 46 31"/>
-            </svg>
-          </h1>
-          <p class="lead" data-en="Designer and software developer">Tasarımcı ve yazılım geliştirici</p>
-          <div class="actions">
-            <a class="main-cta" href="#projeler"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="View projects">Projelerimi gör</span></a>
-            <div class="socials">
-              <a href="https://github.com/erkambbb" aria-label="GitHub" rel="me"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
-              <a href="mailto:erkambbal@gmail.com" aria-label="E-posta" data-label="Email"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="portrait">
-          <button class="portrait-switch" type="button" aria-pressed="false" aria-label="Portreyi renklendir" data-label="Show portrait in colour"></button>
-          <div class="artwork" aria-hidden="true">
-            <div class="dots"></div>
-            <svg viewBox="0 0 600 600" class="blue-paper">
-              <path d="M73 186C147 80 305 38 423 97c97 49 159 197 130 307-34 108-178 146-321 122-120-21-196-102-202-178-4-56 5-108 43-162Z"/>
-            </svg>
-            <svg class="flight" viewBox="0 0 600 600">
-              <defs>
-                <path id="route" d="M-840 604C-632 458-322 726-130 503S-36 212 20 225C66 231 27 317-25 290C-68 264 16 144 163 161S455 192 491 128C522 81 456 70 459 109C462 151 505 155 566 49"/>
-                <mask id="draw" maskUnits="userSpaceOnUse" x="-900" y="0" width="1520" height="700">
-                  <use href="#route" stroke="white" stroke-width="7" id="trail"/>
-                </mask>
-              </defs>
-              <use href="#route" class="trail" mask="url(#draw)"/>
-              <g id="jet" transform="translate(566 49) rotate(-8)"><image href="assets/plane.svg" x="-50" y="-41" width="100" height="82"/></g>
-            </svg>
-            <svg class="cutout" viewBox="0 0 1254 1254">
-              <defs>
-                <path id="trim" d="M69 1086 98 1050 164 1010 295 964 363 930 424 907 450 893 455 847 427 799 406 742 389 720 374 653 378 617 392 603 368 544 370 505 344 459 353 445 330 411 346 393 342 356 366 341 375 313 403 300 401 280 462 249 467 231 522 218 549 205 586 209 622 194 658 194 685 188 727 205 747 231 773 237 786 265 814 281 820 311 844 350 822 375 837 401 820 419 827 485 821 540 813 578 818 592 838 585 850 618 843 672 825 727 800 753 782 811 772 840 776 884 807 897 832 919 933 953 1020 974 1185 1058 1217 1114 1195 1131 1124 1142 1107 1159 1030 1173 972 1199 903 1197 867 1217 759 1216 725 1232 618 1224 536 1234 498 1224 395 1221 366 1207 291 1200 245 1184 185 1172 153 1153 92 1140Z"/>
-                <clipPath id="silhouette"><use href="#trim"/></clipPath>
-              </defs>
-              <use href="#trim" fill="#fff" stroke="#fff" stroke-width="33" stroke-linejoin="round"/>
-              <image width="1254" height="1254" href="assets/erkam.jpeg" clip-path="url(#silhouette)"/>
-            </svg>
-            <svg class="star1"><use href="#spark"/></svg><svg class="star2"><use href="#spark"/></svg>
-            <svg class="star3"><use href="#spark"/></svg>
-            <svg class="smile" viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg">
- <path fill="#ff5b51" stroke="white" stroke-width="5" stroke-linejoin="round" d="M72 18C84-4 106 3 104 29c20-11 39 9 23 29 22 1 17 31-5 32 17 21-4 39-25 26 0 26-27 32-34 8-17 21-37 7-29-14-25 6-32-20-13-31C-4 68 3 45 25 46 14 20 39 12 52 27 54 3 67 4 72 18Z"/>
- <g fill="#17213e" transform="rotate(5 72 72)">
- <g class="eyes"><ellipse cx="57" cy="58" rx="5" ry="10"/>
- <ellipse cx="86" cy="58" rx="5" ry="10"/></g>
- <path d="M44 78c6 31 51 30 57-1" stroke="#17213e" stroke-width="5.4" stroke-linecap="round" fill="none"/>
- </g>
-</svg>
-            <svg class="code-sticker" viewBox="0 0 144 86">
-              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke="white" stroke-width="30" d="M43 21 15 44 44 65M82 15 61 71M100 21 129 43 101 66"/>
-                <path stroke="#1a2b4b" stroke-width="10" d="M43 21 15 44 44 65M82 15 61 71M100 21 129 43 101 66"/>
-              </g>
-            </svg>
-            <svg class="doodle"><use href="#wave"/></svg>
-          </div>
-        </div>
-      </div>
-      <a class="scroll" href="#projeler"><span class="mouse" aria-hidden="true"></span><span data-en="Scroll down">Aşağı kaydır</span></a>
-      <svg class="edge" viewBox="0 0 1440 65" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35Q182 0 412 32T896 37T1440 24V65H0Z"/></svg>
-    </section>
-    <section class="work" id="projeler" aria-labelledby="work-heading">
-      <div class="work-head">
-        <h2 id="work-heading"><span data-en="Selected work">Seçili projeler</span><span class="period">.</span></h2>
-        <div class="jump" aria-label="Proje seç" data-label="Choose a project" role="group">
-          <a href="#zekpens" aria-label="ZekPen’s"><img src="assets/zekpens.jpg" alt="" loading="lazy"></a>
-          <a href="#filmlocate" aria-label="FilmLocate"><img src="assets/film.jpg" alt="" loading="lazy"></a>
-          <a href="#cozum" aria-label="Çözüm İşitme"><img src="assets/cozum.jpg" alt="" loading="lazy"></a>
-          <a href="#cipos" aria-label="ÇiPOS"><img src="assets/cipos.png" alt="" loading="lazy"></a>
-          <a href="#kovan" aria-label="Kovan"><img src="assets/kovan.jpg" alt="" loading="lazy"></a>
-        </div>
-      </div>
-      <div class="stage">
-      <div id="zekpens" aria-hidden="true"></div>
-      <article class="project zekpens">
-        <a class="showcase" href="https://zekpens.com/" data-travel="ZekPen’s">
-          <div class="project-info">
-            <p class="script" data-en="E-commerce · Web design">E-ticaret · Web tasarımı</p>
-            <h3>ZekPen’s</h3>
-            <p data-en="I designed and built a storefront for a handmade pen workshop. Visitors can explore the collection or commission a pen of their own.">El yapımı kalem atölyesi için koleksiyonu keşfedip size özel bir kalem sipariş edebileceğiniz bir mağaza tasarlayıp geliştirdim.</p>
-            <span class="visit"><svg class="icon" aria-hidden="true"><use href="#web"/></svg><span data-en="Visit website">Siteyi ziyaret et</span></span>
-          </div>
-          <div class="visual">
-            <div class="screen"><img loading="lazy" src="assets/zekpens.jpg" width="1440" height="890" alt="ZekPen’s"></div>
-            <svg class="sticker pen" viewBox="0 0 146 146" aria-hidden="true">
-              <g stroke-linejoin="round" stroke-linecap="round">
-                <path fill="white" stroke="white" stroke-width="14" d="m14 132 15-58 22-8 57-55q10-9 21 3t5 22L78 92l-8 24Z"/>
-                <path d="m14 132 15-58 22-8 26 24-7 26Z" fill="#ffdf9b" stroke="currentColor" stroke-width="4"/>
-                <path d="m46 61 54-53q10-7 24 6t10 23L82 92Z" fill="#ff655c" stroke="currentColor" stroke-width="4"/>
-                <path d="m50 58 33 31 9-10-32-31Z" fill="#fff" stroke="currentColor" stroke-width="4"/>
-                <path d="m74 49 30-29" stroke="white" stroke-width="5"/>
-                <path d="m14 132 31-32" stroke="currentColor" stroke-width="4"/>
-                <circle cx="47" cy="98" r="6" fill="currentColor"/>
-              </g>
-            </svg>
-          </div>
-        </a>
-      </article>
-      <div id="filmlocate" aria-hidden="true"></div>
-      <article class="project filmlocate">
-        <a class="showcase" href="https://filmlocate.com/" data-travel="FilmLocate">
-          <div class="project-info">
-            <p class="script" data-en="UI design · Frontend">Arayüz tasarımı · Frontend</p>
-            <h3>FilmLocate</h3>
-            <p data-en="I designed and built a responsive directory for finding photographers and production teams by city and specialty.">Şehre ve uzmanlığa göre fotoğrafçı ya da çekim ekibi bulmayı kolaylaştıran arayüzü Figma’da tasarladım ve mobil uyumlu bir siteye dönüştürdüm.</p>
-            <span class="visit"><svg class="icon" aria-hidden="true"><use href="#web"/></svg><span data-en="Visit website">Siteyi ziyaret et</span></span>
-          </div>
-          <div class="visual">
-            <div class="screen"><img loading="lazy" src="assets/film.jpg" width="1366" height="845" alt="FilmLocate"></div>
-            <svg class="sticker clapper" viewBox="0 0 154 150" aria-hidden="true">
-              <g stroke-linejoin="round">
-                <rect x="10" y="58" width="132" height="84" rx="10" fill="currentColor" stroke="white" stroke-width="7"/>
-                <path d="M14 84h123M32 100h86m-86 21h36m15 0h35" stroke="white" stroke-width="5"/>
-                <path d="m28 63 13 18m17-18 13 18m17-18 13 18m17-18 13 18" stroke="#fff" stroke-width="12"/>
-                <g class="lid">
-                  <rect x="10" y="31" width="132" height="30" rx="7" fill="#ff584f" stroke="white" stroke-width="7"/>
-                  <path d="m30 57 15-22m14 22 15-22m14 22 15-22m14 22 15-22" stroke="white" stroke-width="12"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-        </a>
-      </article>
-      <div id="cozum" aria-hidden="true"></div>
-      <article class="project cozum">
-        <a class="showcase" href="https://cozumisitme.com/" data-travel="Çözüm İşitme">
-          <div class="project-info">
-            <p class="script" data-en="Web design · Local business">Web tasarımı · Yerel işletme</p>
-            <h3>Çözüm İşitme</h3>
-            <p data-en="I designed a website where people can compare hearing aids and call their nearest branch to book an appointment.">İşitme merkezinin sitesini, ziyaretçilerin cihazları karşılaştırıp kendilerine en yakın şubeyi tek dokunuşla arayabileceği şekilde tasarladım.</p>
-            <span class="visit"><svg class="icon" aria-hidden="true"><use href="#web"/></svg><span data-en="Visit website">Siteyi ziyaret et</span></span>
-          </div>
-          <div class="visual">
-            <div class="screen"><img loading="lazy" src="assets/cozum.jpg" width="1440" height="890" alt="Çözüm İşitme"></div>
-            <svg class="sticker audio" viewBox="0 0 140 112" aria-hidden="true">
-              <rect x="5" y="6" width="130" height="99" rx="46" fill="#3767fd" stroke="white" stroke-width="7"/>
-              <g stroke="white" stroke-linecap="round" stroke-width="8">
-                <path d="M28 48v16"/><path d="M42 37v37"/><path d="M56 24v64"/><path d="M70 42v28"/><path d="M84 30v52"/><path d="M98 36v40"/><path d="M112 48v16"/>
-              </g>
-            </svg>
-          </div>
-        </a>
-      </article>
-      <div id="cipos" aria-hidden="true"></div>
-      <article class="project cipos">
-        <a class="showcase" href="assets/cipos.png" aria-haspopup="dialog" aria-controls="demo" data-travel="ÇiPOS">
-          <div class="project-info">
-            <p class="script" data-en="Product design · Backend">Ürün tasarımı · Backend</p>
-            <h3>ÇiPOS</h3>
-            <p data-en="I designed and built an app for tracking sales, stock transfers and hearing aid trials across both Çözüm İşitme branches.">Çözüm İşitme’nin iki şubesinde satış, stok ve deneme cihazı takibi için bir uygulama geliştirdim. Hem arayüzü hem de sunucu tarafını üstlendim.</p>
-            <span class="visit"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="Explore the interface">Arayüzü incele</span></span>
-          </div>
-          <div class="visual">
-            <div class="screen"><img loading="lazy" src="assets/cipos.png" width="1440" height="900" alt="ÇiPOS"></div>
-            <img class="phone" src="assets/cipos-mobile.png" width="412" height="868" loading="lazy" alt="">
-          </div>
-        </a>
-      </article>
-      <div id="kovan" aria-hidden="true"></div>
-      <article class="project kovan">
-        <a class="showcase" href="https://youtu.be/Gk4az33P_wA" data-travel="Kovan">
-          <div class="project-info">
-            <p class="script" data-en="UAV · Flutter and Dart">İHA · Flutter ve Dart</p>
-            <h3>Kovan</h3>
-            <p data-en="I built the ground control station for our team, Arı Kovanı İHA. It brings live flight data and our aircraft’s position together on one screen.">Arı Kovanı İHA takımı için yer kontrol istasyonunu geliştirdim. Uçağımızdan gelen anlık uçuş verilerini ve haritadaki konumunu tek ekranda izleyebiliyoruz.</p>
-            <span class="visit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span data-en="Watch the devlog">Geliştirme videosunu izle</span></span>
-          </div>
-          <div class="visual">
-            <div class="screen"><img loading="lazy" src="assets/kovan.jpg" width="1280" height="720" alt="Kovan GCS"></div>
-            <img class="sticker tiny-plane" src="assets/plane.svg" width="128" height="104" alt="">
-          </div>
-        </a>
-      </article>
-      </div>
-    </section>
-    <section class="about" id="hakkimda" aria-labelledby="bio">
-      <div class="bio-wrap">
-        <div class="story">
-          <h2 id="bio"><span data-en="About me">Hakkımda</span><span class="period">.</span></h2>
-          <p data-en="I started coding because I wanted to make the games I loved playing. In 2022, I co-developed and published a mobile game that passed 10,000 downloads on Google Play without ads.">Oynadığım oyunları kendim de yapabilmek için kod yazmaya başladım. 2022’de iki kişilik bir ekiple çıkardığımız mobil oyun, Google Play’de hiç reklam vermeden 10 bin indirmeyi geçti.</p>
-          <p data-en="I study computer engineering at Yalova University and have been designing websites for clients since 2024. I’m curious about every part of a computer. Lately, embedded software has been taking up most of my spare time.">Yalova Üniversitesi’nde bilgisayar mühendisliği okuyorum. 2024’ten beri müşterilerim için web siteleri tasarlıyorum. Bilgisayarın her parçasını merak ediyorum. Bu ara en çok gömülü yazılımla uğraşıyorum.</p>
-          <p data-en="At TEKNOFEST 2026, our team Arı Kovanı İHA earned an honourable mention in AI Technologies in the Combat UAV Competition. I share my tools for building UAV datasets on GitHub.">Arı Kovanı İHA takımıyla TEKNOFEST 2026 Savaşan İHA Yarışması’nda Yapay Zekâ Teknolojileri Mansiyon Ödülü’nü kazandık. İHA veri seti hazırlarken kullandığım araçları GitHub’da paylaşıyorum.</p>
-          <div class="repos">
-            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
-            <a data-travel="VisionBasedAircraftDAA" href="https://github.com/erkambbb/VisionBasedAircraftDAA">VisionBasedAircraftDAA</a>
-            <a data-travel="rpi-cam-style" href="https://github.com/erkambbb/rpi-cam-style">rpi-cam-style</a>
-          </div>
-        </div>
-        <figure>
-          <img class="team" src="assets/teknofest.jpeg" width="1600" height="1200" loading="lazy" alt="Arı Kovanı İHA" >
-          <figcaption class="script">Arı Kovanı İHA · TEKNOFEST 2026</figcaption>
-          <svg class="award-rays" aria-hidden="true"><use href="#rays"/></svg>
-        </figure>
-      </div>
-    </section>
+
+  <main aria-label="Etkileşimli İHA hangarı" data-label="Interactive UAV hangar">
+    <div class="shadow"></div>
+    <img class="poster" src="assets/studio.webp" alt="">
+    <canvas aria-hidden="true"></canvas>
+    <div class="pins">
+      <a href="https://zekpens.com/" data-id="2" class="pin"><span><i></i>ZekPen’s<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a href="https://filmlocate.com/" data-id="3" class="pin"><span><i></i>FilmLocate<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a href="https://cozumisitme.com/" data-id="4" class="pin"><span><i></i>Çözüm İşitme<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <a href="assets/cipos.png" aria-haspopup="dialog" aria-controls="demo" data-id="5" class="pin"><span><i></i>ÇiPOS<svg class="icon" aria-hidden="true"><use href="#grid"/></svg></span></a>
+      <a href="https://youtu.be/Gk4az33P_wA" data-id="1" class="pin"><span><i></i>Kovan<svg class="icon" aria-hidden="true"><use href="#play"/></svg></span></a>
+    </div>
+
   </main>
-  <footer id="iletisim">
-    <div class="foot-wrap">
-      <div class="invite">
-        <p class="script" data-en="Have a project in mind?">Aklında bir proje mi var?</p>
-        <h2><span data-en="Let’s talk">Konuşalım</span><span class="period">.</span></h2>
-        <div class="reach">
-          <a href="mailto:erkambbal@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>erkambbal@gmail.com</a>
-          <a href="https://github.com/erkambbb" rel="me"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-        </div>
-      </div>
-      <div class="flight-end" aria-hidden="true">
-        <svg viewBox="0 0 440 260"><path d="M10 213C53 177 128 307 207 194C285 80 112 100 152 171C192 240 337 188 372 93"/></svg>
-        <img src="assets/plane.svg" alt="">
-      </div>
-      <div class="bottom"><span>© 2026 Erkam Bilal Bal</span><a href="#giris" data-en="Back to top">Başa dön</a></div>
+
+  <footer>
+    <div class="title">
+      <div><b></b><span data-en="UAV Hangar">İHA Hangarı</span> <em>/</em> 01</div>
+      <span class="drag-help" data-en="Drag to rotate">Döndürmek için sürükle</span>
+      <span class="static-help" data-en="Choose a project">Bir proje seç</span>
+    </div>
+    <div class="controls" role="group" aria-label="Kamera" data-label="Camera">
+      <button data-camera="left" aria-label="Sola döndür" data-label="Rotate left"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button>
+      <button data-camera="minus" aria-label="Uzaklaştır" data-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+      <button data-camera="cube" aria-label="İlk görünüme dön" data-label="Reset view"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg></button>
+      <button data-camera="plus" aria-label="Yakınlaştır" data-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+      <button data-camera="right" aria-label="Sağa döndür" data-label="Rotate right"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+    <div class="utility">
+      <button id="audio" aria-pressed="false" aria-label="Ses efektleri" data-label="Sound effects"><svg class="icon" aria-hidden="true"><use href="#mute"/></svg><svg class="icon" aria-hidden="true"><use href="#sound"/></svg></button>
+      <button id="fullscreen" aria-label="Tam ekran" data-label="Fullscreen"><svg class="icon" aria-hidden="true"><use href="#full"/></svg></button>
     </div>
   </footer>
+
+  <dialog id="work" aria-labelledby="work-heading">
+    <div class="dialog-head"><h2 id="work-heading"><span data-en="Selected work">Seçili projeler</span></h2><button class="close" aria-label="Kapat" data-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="list">
+      <a href="https://zekpens.com/" data-id="2">
+        <img src="assets/zekpens.jpg" alt="">
+        <div><b>ZekPen’s</b><span data-en="E-commerce · Web design">E-ticaret · Web tasarımı</span><p data-en="I designed and built a storefront for a handmade pen workshop. Visitors can explore the collection or commission a pen of their own.">El yapımı kalem atölyesi için koleksiyonu keşfedip size özel bir kalem sipariş edebileceğiniz bir mağaza tasarlayıp geliştirdim.</p></div><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="https://filmlocate.com/" data-id="3">
+        <img src="assets/film.jpg" alt="">
+        <div><b>FilmLocate</b><span data-en="UI design · Frontend">Arayüz tasarımı · Frontend</span><p data-en="I designed and built a responsive directory for finding photographers and production teams by city and specialty.">Şehre ve uzmanlığa göre fotoğrafçı ya da çekim ekibi bulmayı kolaylaştıran arayüzü Figma’da tasarladım ve mobil uyumlu bir siteye dönüştürdüm.</p></div><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="https://cozumisitme.com/" data-id="4">
+        <img src="assets/cozum.jpg" alt="">
+        <div><b>Çözüm İşitme</b><span data-en="Web design · Local business">Web tasarımı · Yerel işletme</span><p data-en="I designed a website where people can compare hearing aids and call their nearest branch to book an appointment.">İşitme merkezinin sitesini, ziyaretçilerin cihazları karşılaştırıp kendilerine en yakın şubeyi tek dokunuşla arayabileceği şekilde tasarladım.</p></div><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a href="assets/cipos.png" aria-haspopup="dialog" aria-controls="demo" data-id="5">
+        <img src="assets/cipos.png" alt="">
+        <div><b>ÇiPOS</b><span data-en="Product design · Backend">Ürün tasarımı · Backend</span><p data-en="I designed and built an app for tracking sales, stock transfers and hearing aid trials across both Çözüm İşitme branches.">Çözüm İşitme’nin iki şubesinde satış, stok ve deneme cihazı takibi için bir uygulama geliştirdim. Hem arayüzü hem de sunucu tarafını üstlendim.</p></div><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>
+      </a>
+      <a href="https://youtu.be/Gk4az33P_wA" data-id="1">
+        <img src="assets/kovan.jpg" alt="">
+        <div><b>Kovan</b><span data-en="UAV · Flutter and Dart">İHA · Flutter ve Dart</span><p data-en="I built the ground control station for our team, Arı Kovanı İHA. It brings live flight data and our aircraft’s position together on one screen.">Arı Kovanı İHA takımı için yer kontrol istasyonunu geliştirdim. Uçağımızdan gelen anlık uçuş verilerini ve haritadaki konumunu tek ekranda izleyebiliyoruz.</p></div><svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+      </a>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="bio">
+    <div class="dialog-head"><h2 id="bio"><span data-en="About me">Hakkımda</span></h2><button class="close" aria-label="Kapat" data-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="slides">
+      <article ><img src="assets/erkam.jpeg" alt=""><p data-en="I started coding because I wanted to make the games I loved playing. In 2022, I co-developed and published a mobile game that passed 10,000 downloads on Google Play without ads.">Oynadığım oyunları kendim de yapabilmek için kod yazmaya başladım. 2022’de iki kişilik bir ekiple çıkardığımız mobil oyun, Google Play’de hiç reklam vermeden 10 bin indirmeyi geçti.</p></article>
+      <article hidden><img src="assets/kovan.jpg" alt=""><p data-en="I study computer engineering at Yalova University and have been designing websites for clients since 2024. I’m curious about every part of a computer. Lately, embedded software has been taking up most of my spare time.">Yalova Üniversitesi’nde bilgisayar mühendisliği okuyorum. 2024’ten beri müşterilerim için web siteleri tasarlıyorum. Bilgisayarın her parçasını merak ediyorum. Bu ara en çok gömülü yazılımla uğraşıyorum.</p></article>
+      <article hidden><img src="assets/teknofest.jpeg" alt=""><p data-en="At TEKNOFEST 2026, our team Arı Kovanı İHA earned an honourable mention in AI Technologies in the Combat UAV Competition. I share my tools for building UAV datasets on GitHub.">Arı Kovanı İHA takımıyla TEKNOFEST 2026 Savaşan İHA Yarışması’nda Yapay Zekâ Teknolojileri Mansiyon Ödülü’nü kazandık. İHA veri seti hazırlarken kullandığım araçları GitHub’da paylaşıyorum.</p></article>
+    </div>
+    <div class="pager"><button data-step="-1" aria-label="Önceki" data-label="Previous"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button><output>1 / 3</output><button data-step="1" aria-label="Sonraki" data-label="Next"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button></div>
+  </dialog>
+  <dialog id="contact" aria-labelledby="talk">
+    <div class="dialog-head"><h2 id="talk"><span data-en="Let’s talk">Konuşalım</span></h2><button class="close" aria-label="Kapat" data-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <a href="mailto:erkambbal@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>erkambbal@gmail.com<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/erkambbb" rel="me"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
   <dialog id="demo" aria-labelledby="demo-heading">
     <div class="dialog-head">
       <h2 id="demo-heading">ÇiPOS</h2>
@@ -281,8 +132,6 @@
     <img data-screen="mobile" src="assets/cipos-mobile.png" width="412" height="868" alt="ÇiPOS" loading="lazy" hidden>
   </dialog>
   <div class="takeoff" aria-hidden="true">
-    <div class="takeoff-sky"></div>
-    <svg viewBox="0 0 1000 260" class="air-path" preserveAspectRatio="none"><path pathLength="1" d="M-35 130Q140 165 241 108T500 95T750 125T1050 12"/></svg>
     <img src="assets/plane.svg" alt=""><strong></strong>
   </div>
 </body>

@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const types = {
   '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2'
+  '.webp':'image/webp', '.bin':'application/octet-stream', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2'
 };
 
 // Keep copy in one place. Only simple text elements carry a data-en attribute.
